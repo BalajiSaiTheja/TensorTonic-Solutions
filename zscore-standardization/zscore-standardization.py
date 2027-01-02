@@ -10,4 +10,4 @@ def zscore_standardize(X: list, axis: int = 0, eps: float = 1e-12) -> np.ndarray
     mean = mat.mean(axis=axis,keepdims=True)
 
     safe_std = np.where(std < eps, 1.0 , std)
-    return np.where(std < eps, 0.0, (mat - mean) / safe_std)
+    return (mat - mean) / safe_std
